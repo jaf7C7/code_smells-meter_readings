@@ -7,9 +7,9 @@ import (
 	meter "meter_readings"
 )
 
-const readings = `2025-01-01,10250
-2025-01-15,10400
-2025-01-31,10590
+const readings = `E10K04417,2025-01-01,10250
+E10K04417,2025-01-15,10400
+E10K04417,2025-01-31,10590
 `
 
 func TestStatementChargesForUnitsUsedBetweenFirstAndLastReading(t *testing.T) {
@@ -23,7 +23,7 @@ func TestStatementChargesForUnitsUsedBetweenFirstAndLastReading(t *testing.T) {
 }
 
 func TestStatementNeedsAtLeastTwoReadings(t *testing.T) {
-	if _, err := meter.Statement(strings.NewReader("2025-01-01,10250\n")); err == nil {
+	if _, err := meter.Statement(strings.NewReader("E10K04417,2025-01-01,10250\n")); err == nil {
 		t.Error("Statement with one reading succeeded, want an error")
 	}
 }

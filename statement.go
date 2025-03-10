@@ -22,14 +22,14 @@ func Statement(r io.Reader) (string, error) {
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
 		fields := strings.Split(scanner.Text(), ",")
-		if len(fields) != 2 {
+		if len(fields) != 3 {
 			return "", fmt.Errorf("bad reading line %q", scanner.Text())
 		}
-		date, err := time.Parse(time.DateOnly, fields[0])
+		date, err := time.Parse(time.DateOnly, fields[1])
 		if err != nil {
 			return "", fmt.Errorf("reading date: %w", err)
 		}
-		kwh, err := strconv.Atoi(fields[1])
+		kwh, err := strconv.Atoi(fields[2])
 		if err != nil {
 			return "", fmt.Errorf("reading value: %w", err)
 		}
