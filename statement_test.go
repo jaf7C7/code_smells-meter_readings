@@ -12,12 +12,15 @@ E10K04417,2025-01-15,10400
 E10K04417,2025-01-31,10590
 `
 
-func TestStatementChargesForUnitsUsedBetweenFirstAndLastReading(t *testing.T) {
+func TestStatementChargesForUnitsUsedAndDaysCovered(t *testing.T) {
 	got, err := meter.Statement(strings.NewReader(readings))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "Energy: 340 kWh  £85.00\n"; got != want {
+	want := "Energy: 340 kWh  £85.00\n" +
+		"Standing charge: 30 days  £18.00\n" +
+		"Total: £103.00\n"
+	if got != want {
 		t.Errorf("Statement = %q, want %q", got, want)
 	}
 }

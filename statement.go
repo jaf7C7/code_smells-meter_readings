@@ -10,7 +10,10 @@ import (
 	"time"
 )
 
-const unitRatePence = 25
+const (
+	unitRatePence       = 25
+	standingChargePence = 60
+)
 
 type reading struct {
 	date time.Time
@@ -44,9 +47,13 @@ func Statement(r io.Reader) (string, error) {
 
 	first, last := readings[0], readings[len(readings)-1]
 	units := last.kwh - first.kwh
-	total := units * unitRatePence
+	days := int(last.date.Sub(first.date).Hours() / 24)
+	energy := units * unitRatePence
+	standing := days * standingChargePence
+	total := energy + standing
 
-	return fmt.Sprintf("Energy: %d kWh  £%s\n", units, pounds(total)), nil
+	return fmt.Sprintf("Energy: %d kWh  £%s\nStanding charge: %d days  £%s\nTotal: £%s\n",
+		units, pounds(energy), days, pounds(standing), pounds(total)), nil
 }
 
 func pounds(pence int) string {
