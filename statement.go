@@ -20,7 +20,7 @@ type reading struct {
 	kwh  int
 }
 
-func Statement(r io.Reader) (string, error) {
+func Statement(r io.Reader, format string) (string, error) {
 	var readings []reading
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
@@ -52,8 +52,15 @@ func Statement(r io.Reader) (string, error) {
 	standing := days * standingChargePence
 	total := energy + standing
 
-	return fmt.Sprintf("Energy: %d kWh  £%s\nStanding charge: %d days  £%s\nTotal: £%s\n",
-		units, pounds(energy), days, pounds(standing), pounds(total)), nil
+	switch format {
+	case "text":
+		return fmt.Sprintf("Energy: %d kWh  £%s\nStanding charge: %d days  £%s\nTotal: £%s\n",
+			units, pounds(energy), days, pounds(standing), pounds(total)), nil
+	case "csv":
+		return fmt.Sprintf("kwh,energy,days,standing,total\n%d,%s,%d,%s,%s\n",
+			units, pounds(energy), days, pounds(standing), pounds(total)), nil
+	}
+	return "", fmt.Errorf("unknown statement format %q", format)
 }
 
 func pounds(pence int) string {
