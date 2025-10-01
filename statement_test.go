@@ -17,9 +17,9 @@ func TestTextStatementChargesForUnitsUsedAndDaysCovered(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "Energy: 340 kWh  £85.00\n" +
+	want := "Energy: 340 kWh  £88.40\n" +
 		"Standing charge: 30 days  £18.00\n" +
-		"Total: £103.00\n"
+		"Total: £106.40\n"
 	if got != want {
 		t.Errorf("Statement = %q, want %q", got, want)
 	}
@@ -37,7 +37,7 @@ func TestCSVStatementHasTheSameFigures(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := "kwh,energy,days,standing,total\n" +
-		"340,85.00,30,18.00,103.00\n"
+		"340,88.40,30,18.00,106.40\n"
 	if got != want {
 		t.Errorf("Statement = %q, want %q", got, want)
 	}

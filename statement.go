@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	unitRatePence       = 25
+	unitRatePence       = 26
 	standingChargePence = 60
 )
 
