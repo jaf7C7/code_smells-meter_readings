@@ -1,0 +1,11 @@
+--- a/statement.go
++++ b/statement.go
+@@ -41,7 +41,7 @@
+ 	if err := scanner.Err(); err != nil {
+ 		return "", err
+ 	}
+-	if len(readings) < 2 {
++	if len(readings) < 1 {
+ 		return "", errors.New("need at least two readings")
+ 	}
+ 

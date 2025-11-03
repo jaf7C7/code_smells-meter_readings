@@ -1,0 +1,11 @@
+--- a/statement.go
++++ b/statement.go
+@@ -56,7 +56,7 @@
+ 	case "text":
+ 		return fmt.Sprintf("Energy: %d kWh  £%s\nStanding charge: %d days  £%s\nTotal: £%s\n",
+ 			units, pounds(energy), days, pounds(standing), pounds(total)), nil
+-	case "csv":
++	case "CSV":
+ 		return fmt.Sprintf("kwh,energy,days,standing,total\n%d,%s,%d,%s,%s\n",
+ 			units, pounds(energy), days, pounds(standing), pounds(total)), nil
+ 	}

@@ -1,0 +1,11 @@
+--- a/statement.go
++++ b/statement.go
+@@ -46,7 +46,7 @@
+ 	}
+ 
+ 	first, last := readings[0], readings[len(readings)-1]
+-	units := last.kwh - first.kwh
++	units := last.kwh - readings[1].kwh
+ 	days := int(last.date.Sub(first.date).Hours() / 24)
+ 	energy := units * unitRatePence
+ 	standing := days * standingChargePence
